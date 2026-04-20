@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'book_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="bookshelf-container">
+    <div class="header-main">
+        <div class="header-title">
+            <h1>📚 A treasure trove of books</h1>
+            <p>Full list of available literature</p>
+        </div>
+        <a href="{% url 'book_create' %}" class="btn-add-modern">
+            <span>+</span> Add a book
+        </a>
+    </div>
+
+    <div class="toolbar-card">
+        <form action="{% url 'book_list' %}" method="GET" class="filter-form">
+            <div class="filter-inputs">
+                <div class="input-wrapper">
+                    <label>From:</label>
+                    <input type="number" name="mn_price" value="{{ request.GET.mn_price }}" placeholder="0 TJS">
+                </div>
+                <div class="input-wrapper">
+                    <label>That:</label>
+                    <input type="number" name="mx_price" value="{{ request.GET.mx_price }}" placeholder="1000 TJS">
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn-filter">🔍 Filter</button>
+                <a href="{% url 'book_list' %}" class="btn-clear">Clear</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="book-grid">
+        {% for x in book %}  <div class="book-card">
+            <div class="card-image">
+                {% if x.cover_image %}
+                <img src="{{ x.cover_image.url }}" alt="{{ x.title }}">
+                {% else %}
+                <div class="placeholder-icon">📘</div>
+                {% endif %}
+                <div class="price-tag">{{ x.price }} TJS</div>
+            </div>
+
+            <div class="card-body">
+                <h3>{{ x.title }}</h3>
+                <p class="author-name">Author: {{ x.author.full_name|default:"Unknown author" }}</p>
+                <div class="card-footer">
+                    <a href="{% url 'book_detail' x.id %}" class="btn-details">More detailed</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="100" alt="empty">
+            <h3>Books not found</h3>
+            <p>Books haven't been added to the database yet, or the filter isn't working.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Муаллифон</h1>
+    <a href="{% url 'author_create' %}" style="background: #27ae60; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">+ Иловаи муаллиф</a>
+</div>
+
+<div class="grid">
+    {% for a in author %}
+    <div class="card">
+        <div class="card-body">
+            <h3>{{ a.full_name }}</h3>
+            <p style="color: #666; font-size: 0.9rem;">{{ a.bio|truncatewords:20 }}</p>
+            <div style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; display: flex; gap: 15px;">
+                <a href="{% url 'author_update' a.id %}" style="color: var(--secondary); text-decoration: none;">Таҳрир</a>
+                <a href="{% url 'author_delete' a.id %}" style="color: var(--accent); text-decoration: none;">Нест кардан</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p>Муаллифон ёфт нашуданд.</p>
+    {% endfor %}
+</div>
+{% endblock %}

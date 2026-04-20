@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'book_create.css' %}">
+
+<div class="form-wrapper">
+    <div class="card">
+
+        <h3>➕ Add a book</h3>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <input type="text" name="title" placeholder="Title" required>
+
+            <textarea name="description" placeholder="Description"></textarea>
+
+            <input type="number" name="price" placeholder="Price">
+
+            <!-- AUTHOR INPUT -->
+            <input type="text" name="author" placeholder="Author name" required>
+
+            <!-- CATEGORY INPUT -->
+            <input type="text" name="category" placeholder="Category name" required>
+
+            <input type="file" name="image">
+
+            <button type="submit" class="btn">Save</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

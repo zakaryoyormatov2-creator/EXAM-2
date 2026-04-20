@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="search-page">
+
+    <h2>🔍 Натиҷа барои: "{{ query }}"</h2>
+
+    <!-- BOOKS -->
+    <h3>📚 Китобҳо</h3>
+    <div class="book-grid">
+        {% for b in books %}
+        <div class="book-card">
+            <h4>{{ b.title }}</h4>
+            <p>{{ b.price }} TJS</p>
+        </div>
+        {% empty %}
+        <p>Нест</p>
+        {% endfor %}
+    </div>
+
+    <!-- AUTHORS -->
+    <h3>✍️ Муаллифон</h3>
+    {% for a in authors %}
+        <p>{{ a.full_name }}</p>
+    {% empty %}
+        <p>Нест</p>
+    {% endfor %}
+
+    <!-- CATEGORIES -->
+    <h3>📂 Категория</h3>
+    {% for c in categories %}
+        <p>{{ c.name }}</p>
+    {% empty %}
+        <p>Нест</p>
+    {% endfor %}
+
+    <!-- REVIEWS -->
+    <h3>💬 Review</h3>
+    {% for r in reviews %}
+        <p>{{ r.text }}</p>
+    {% empty %}
+        <p>Нест</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

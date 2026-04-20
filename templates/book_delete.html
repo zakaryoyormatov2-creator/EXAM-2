@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-card" style="text-align: center;">
+    <h2 style="color: var(--accent);">Оё шумо мутмаин ҳастед?</h2>
+    <p>Шумо мехоҳед китоби <strong>"{{ book.title }}"</strong>-ро нест кунед? Ин амалро баргардонида намешавад.</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="submit" class="btn-delete">Бале, нест карда шавад</button>
+            <a href="{% url 'book_list' %}" style="background: #95a5a6; color: white; padding: 12px 20px; border-radius: 5px; text-decoration: none; width: 100%;">Не, баргаштан</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

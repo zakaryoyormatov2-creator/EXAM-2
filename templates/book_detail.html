@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+
+<div class="page-wrapper">
+
+    <div class="glass-card book-card">
+
+        <!-- BOOK IMAGE -->
+        <div class="book-image">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+            {% else %}
+                <img src="https://via.placeholder.com/400x500">
+            {% endif %}
+        </div>
+
+        <!-- BOOK INFO -->
+        <div class="book-info">
+
+            <h2>{{ book.title }}</h2>
+
+            <p class="meta">
+                👤 {{ book.author.full_name }} <br>
+                📚 {{ book.category.name }}
+            </p>
+
+            <div class="price">
+                ${{ book.price }}
+            </div>
+
+            <p class="description">
+                {{ book.description }}
+            </p>
+
+            <div class="actions">
+                <a href="{% url 'book_update' book.id %}" class="btn">Edit</a>
+                <a href="{% url 'book_delete' book.id %}" class="btn danger">Delete</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="glass-card reviews">
+
+        <h2>💬 Reviews</h2>
+
+        {% for r in reviews %}
+            <div class="review">
+                <strong>{{ r.client.firstname }}</strong>
+
+                <div class="stars">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= r.rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <p>{{ r.text }}</p>
+                <small>{{ r.created_at }}</small>
+            </div>
+        {% empty %}
+            <p>No reviews yet 😔</p>
+        {% endfor %}
+
+    </div>
+
+    <!-- ADD REVIEW -->
+    <div class="glass-card form">
+
+        <h2>✍️ Add Review</h2>
+
+        <form method="POST" action="{% url 'review_create' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="book_id" value="{{ book.id }}">
+            <input type="hidden" name="client_id" value="{{ request.session.client_id }}">
+
+            <textarea name="text" placeholder="Write your review..." required></textarea>
+
+            <select name="rating">
+                <option value="1">1 ⭐</option>
+                <option value="2">2 ⭐⭐</option>
+                <option value="3">3 ⭐⭐⭐</option>
+                <option value="4">4 ⭐⭐⭐⭐</option>
+                <option value="5">5 ⭐⭐⭐⭐⭐</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

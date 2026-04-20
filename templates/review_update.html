@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-card">
+    <h2 style="text-align: center;">Таҳрири шарҳ</h2>
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label>Китоб:</label>
+        <select name="book">
+            {% for b in book %}
+                <option value="{{ b.id }}" {% if b.id == reviews.book.id %}selected{% endif %}>
+                    {{ b.title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Матни шарҳ:</label>
+        <textarea name="text" rows="5" required>{{ reviews.text }}</textarea>
+
+        <label>Баҳо (1-5):</label>
+        <input type="number" name="rating" min="1" max="5" value="{{ reviews.rating }}">
+
+        <label>Корбар (Client):</label>
+        <select name="client">
+            {% for cl in client %}
+                <option value="{{ cl.id }}" {% if cl.id == reviews.client.id %}selected{% endif %}>
+                    {{ cl.firstname }}
+                </div>
+            {% endfor %}
+        </select>
+
+        <button type="submit" style="margin-top: 20px;">Навсозӣ кардан</button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 15px;">
+        <a href="{% url 'review_list' %}" style="color: var(--accent); text-decoration: none;">Бекор кардан</a>
+    </div>
+</div>
+{% endblock %}

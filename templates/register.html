@@ -1,0 +1,19 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'register.css' %}">
+
+<div class="form-container">
+    <form method="post">
+        {% csrf_token %}
+        <h2>Register</h2>
+
+        <input type="text" name="firstname" placeholder="First name">
+        <input type="text" name="lastname" placeholder="Last name">
+        <input type="text" name="phone" placeholder="Phone">
+        <input type="email" name="email" placeholder="Email">
+        <input type="password" name="password" placeholder="Password">
+
+        <button>Register</button>
+
+        <a href="{% url 'login' %}">Login</a>
+    </form>
+</div>

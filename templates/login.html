@@ -1,0 +1,25 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'login.css' %}">
+
+<div class="form-box">
+    <h2>Login</h2>
+
+    {% if error %}
+    <p style="color:red; text-align:center">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Email">
+        <input type="password" name="password" placeholder="Password">
+        <button type="submit">Login</button>
+    </form>
+
+    <p style="text-align:center; margin-top:10px;">
+        <a href="{% url 'reset_request' %}">Forgot password?</a>
+    </p>
+    <p class="text-center">
+        Don't have an account?
+        <a href="{% url 'register' %}" class="link">Register</a>
+    </p>
+</div>

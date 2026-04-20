@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>Иловаи муаллифи нав</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="fullname" placeholder="Номи пурраи муаллиф" required>
+        <textarea name="bio" placeholder="Дар бораи муаллиф (био)" rows="5"></textarea>
+        <button type="submit">Захира кардан</button>
+    </form>
+</div>
+{% endblock %}

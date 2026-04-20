@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Password</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'reset.css' %}">
+</head>
+<body>
+
+<div class="reset-box">
+    <h2>Set New Password</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="password" name="password" placeholder="New password" required>
+        <button type="submit">Update Password</button>
+    </form>
+
+    <p class="text-center">
+        Back to <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+</body>
+</html>

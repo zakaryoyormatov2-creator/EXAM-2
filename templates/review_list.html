@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Users reviews</h1>
+    <a href="{% url 'review_create' %}" style="background: var(--secondary); color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">+ Create a review</a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 15px;">
+    {% for r in review %}
+    <div class="card" style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between;">
+            <strong>Китоб: {{ r.book.title }}</strong>
+            <span style="color: #f1c40f;">
+                {% if r.rating == 5 %} ⭐⭐⭐⭐⭐ 
+                {% elif r.rating == 4 %} ⭐⭐⭐⭐ 
+                {% else %} ⭐⭐⭐ {% endif %}
+            </span>
+        </div>
+        <p style="margin: 10px 0;">"{{ r.text }}"</p>
+        <div style="font-size: 0.8rem; color: #888;">
+            User: {{ r.client.firstname }} | Сана: {{ r.created_at|date:"d.m.Y" }}
+        </div>
+    </div>
+    {% empty %}
+        <p>Not any reviews</p>
+    {% endfor %}
+</div>
+{% endblock %}

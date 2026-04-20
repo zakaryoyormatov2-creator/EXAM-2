@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Library</title>
+    <link rel="stylesheet" href="{% static 'book_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">Mini<span>Library</span></a>
+
+        <!-- MENU LINKS -->
+        <div class="nav-links">
+            <a href="{% url 'home' %}">🏠 Home</a>
+            <a href="{% url 'book_list' %}">📚 Books</a>
+            <a href="{% url 'book_create' %}">Create new book</a>
+            <a href="{% url 'review_list' %}">Reviews</a>
+            <a href="{% url 'change' %}">Change your password</a>
+            <a href="{% url 'author_list' %}">Authors</a>
+            <a href="{% url 'logout' %}">Log Out</a>
+        </div>
+
+        <!-- SEARCH -->
+        <form action="{% url 'search_results' %}" method="GET" class="search-form">
+            <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}">
+            <button type="submit">🔍</button>
+        </form>
+
+    </nav>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+
+</html>

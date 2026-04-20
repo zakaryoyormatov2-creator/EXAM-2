@@ -1,0 +1,111 @@
+/* ===== BODY CENTER ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #020617, #1e3a8a);
+    min-height: 100vh;
+}
+
+/* ===== CARD ===== */
+.card {
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    background: linear-gradient(135deg, #020617, #1e3a8a);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* TITLE */
+.card h3 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+/* ===== INPUTS ===== */
+.card input,
+.card textarea,
+.card select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+/* focus эффект */
+.card input:focus,
+.card textarea:focus,
+.card select:focus {
+    border-color: #00c2ff;
+    box-shadow: 0 0 6px rgba(0,194,255,0.3);
+}
+
+/* textarea height */
+.card textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* file input */
+.card .mb-3 {
+    padding: 5px 0;
+}
+
+/* BUTTON */
+.card .btn-success {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #00c2ff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card .btn-success:hover {
+    background: #009acb;
+}
+
+/* ===== RESPONSIVE TABLET ===== */
+@media (max-width: 768px) {
+    .card {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .card h3 {
+        font-size: 20px;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+    .card {
+        margin: 10px;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .card input,
+    .card textarea,
+    .card select {
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    .card .btn-success {
+        font-size: 15px;
+        padding: 10px;
+    }
+}

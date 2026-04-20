@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="home-wrapper">
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>📚 Wellcome to the Mini Library</h1>
+        <p>Books, knowledge and inspiration in one place</p>
+
+        <div class="hero-actions">
+            <a href="{% url 'book_list' %}" class="btn primary">View books</a>
+            <a href="{% url 'book_create' %}" class="btn secondary">Add a book</a>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-card">
+            <h2>{{ books_count }}</h2>
+            <p>📚 Books</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ authors_count }}</h2>
+            <p>✍️ Authors</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ categories_count }}</h2>
+            <p>📂 Categories</p>
+        </div>
+    </div>
+
+    <!-- LATEST BOOKS -->
+    <h2 class="section-title">🔥 Mew book</h2>
+
+    <div class="book-preview">
+        {% for b in latest_books %}
+        <div class="preview-card">
+            {% if b.cover %}
+                <img src="{{ b.cover.url }}">
+            {% endif %}
+            <h3>{{ b.title }}</h3>
+            <p>{{ b.price }} TJS</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

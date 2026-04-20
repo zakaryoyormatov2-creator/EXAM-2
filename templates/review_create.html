@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Form</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        select,
+        textarea,
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-size: 14px;
+        }
+
+        select option {
+            color: black;
+        }
+
+        textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #3b82f6;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: scale(1.03);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 📱 MOBILE */
+        @media (max-width: 600px) {
+            form {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <h2>💬 Add Review</h2>
+
+        <select name="book_id" required>
+            <option value="">-- Which book are you commenting on? --</option>
+            {% for b in book %}
+                <option value="{{ b.id }}">{{ b.title }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="client" required>
+            <option value="">-- Your firstname --</option>
+            {% for c in client %}
+                <option value="{{ c.id }}">{{ c.firstname }}</option>
+            {% endfor %}
+        </select>
+
+        <textarea name="text" placeholder="Write your review..." required></textarea>
+
+        <input type="number" name="rating" min="1" max="5" placeholder="Rating (1-5)">
+
+        <button type="submit">Send</button>
+
+    </form>
+
+</body>
+
+</html>
